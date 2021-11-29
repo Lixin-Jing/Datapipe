@@ -12,7 +12,7 @@ def Convert(path):
         file_name = os.path.splitext(files)[0]
         file_type = os.path.splitext(files)[1]
 
-        if file_type == ".txt":
+        if file_type ==( ".txt" or ".FPV"):
             dir_path = os.path.join(path, files)
 
             filetest = open(dir_path)
@@ -32,7 +32,7 @@ def Convert(path):
 
             filetest.close()
 
-        elif file_type == ".dta":
+        elif file_type == (".dta" or ".DTA"):
 
             dir_path = os.path.join(path, files)
 
