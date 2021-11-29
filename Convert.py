@@ -1,0 +1,66 @@
+import os
+import numpy as np
+import pandas as pd
+
+def(path):
+    path_0 = "./data/Luepschen2005"
+    filelist = os.listdir(path_0)
+    k = 0
+
+    for files in filelist:
+
+        file_name = os.path.splitext(files)[0]
+        file_type = os.path.splitext(files)[1]
+
+        if file_type == ".txt":
+            dir_path = os.path.join(path_0, files)
+
+            filetest = open(dir_path)
+            DataList = []
+            for line in filetest:
+                for value in line.split():
+                    DataList.append(value)
+
+            NewArray = np.array(DataList)
+            NewArray1 = NewArray.reshape(-1, 6)
+
+            NewData = pd.DataFrame(NewArray1)
+            NewData.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
+                               'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']
+            newname = str(k) + ".csv"
+            NewData.to_csv(newname, index=False)
+
+            filetest.close()
+
+        elif file_type == ".dta":
+
+            dir_path = os.path.join(path_0, files)
+
+            filetest = open(dir_path)
+            DataList = []
+            for line in filetest:
+                for value in line.split():
+                    DataList.append(value)
+
+            NewArray = np.array(DataList)
+            NewArray1 = NewArray.reshape(-1, 20)
+
+            NewData = pd.DataFrame(NewArray1)
+            NewData.columns = ['Time Const.[sec]', 'Resistance[cmH2O s/l]', 'Compliance[ml/cmH2O]', 'Delta P [cmH2O]',
+                               'max. Flow [l/s]', 'PaO2[mmHg]', 'PaCO2[mmHg]', 'PIP[cmH2O]', 'PEEP [cmH2O]',
+                               ' Ex.Tidalv.[ml]', 'In. Tidalv. [ml]', 'Resp. Rate[b/min]', 'Index', 'etCO2 [%]',
+                               'max. Vol. [V]',
+                               'min. Vol. [V]', 'PaCO2 venous [mmHg]', 'PaO2 venous [mmHg]', 'I/E-Ratio [%]',
+                               'MABP [mmHg]']
+            newname = str(k) + ".csv"
+            NewData.to_csv(newname, index=False)
+
+            filetest.close()
+
+        else:
+            print("No more Files!")
+
+        k = k + 1
+
+
+
