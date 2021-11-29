@@ -2,9 +2,24 @@ import os
 import numpy as np
 import pandas as pd
 
-def Convert(path):
+
+def IsFile(path0):
+    if os.path.isdir(path0):
+        filelist = os.listdir(path0)
+        for files in filelist:
+            newpath = os.path.join(path0,files)
+            return IsFile(newpath)
     
-    filelist = os.listdir(path)
+    else:
+        return path0
+
+
+
+def Convert(path):
+
+     newpath = IsFile(path)
+    
+    filelist = os.listdir(newpath)
     k = 0
 
     for files in filelist:
@@ -13,7 +28,7 @@ def Convert(path):
         file_type = os.path.splitext(files)[1]
 
         if file_type ==( ".txt" or ".FPV"):
-            dir_path = os.path.join(path, files)
+            dir_path = os.path.join(newpath, files)
 
             filetest = open(dir_path)
             DataList = []
@@ -34,7 +49,7 @@ def Convert(path):
 
         elif file_type == (".dta" or ".DTA"):
 
-            dir_path = os.path.join(path, files)
+            dir_path = os.path.join(newpath, files)
 
             filetest = open(dir_path)
             DataList = []
