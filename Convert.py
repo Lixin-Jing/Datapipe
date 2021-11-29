@@ -2,7 +2,7 @@ import os
 import numpy as np
 import pandas as pd
 
-def(path):
+def Convert(path):
     
     filelist = os.listdir(path)
     k = 0
