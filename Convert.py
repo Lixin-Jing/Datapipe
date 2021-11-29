@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 
 def(path):
-    path_0 = "./data/Luepschen2005"
-    filelist = os.listdir(path_0)
+    
+    filelist = os.listdir(path)
     k = 0
 
     for files in filelist:
@@ -13,7 +13,7 @@ def(path):
         file_type = os.path.splitext(files)[1]
 
         if file_type == ".txt":
-            dir_path = os.path.join(path_0, files)
+            dir_path = os.path.join(path, files)
 
             filetest = open(dir_path)
             DataList = []
@@ -34,7 +34,7 @@ def(path):
 
         elif file_type == ".dta":
 
-            dir_path = os.path.join(path_0, files)
+            dir_path = os.path.join(path, files)
 
             filetest = open(dir_path)
             DataList = []
