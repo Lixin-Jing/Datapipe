@@ -4,14 +4,15 @@ import pandas as pd
 
 
 def IsFile(path0):
-    if os.path.isdir(path0):
-        filelist = os.listdir(path0)
-        for files in filelist:
-            newpath = os.path.join(path0,files)
-            return IsFile(newpath)
+    
+    filelist = os.listdir(path0)
+    for files in filelist:
+        if os.path.isfile(path0+'/'+files):
+            newpath = path0+'/'+files
+            return newpath
     
     else:
-        return path0
+        IsFile(path0+'/'+files)
 
 
 
