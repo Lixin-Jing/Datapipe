@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 
-def IsFile(path0):
+def IsFile(path0):#Überprüfen, Mappe oder normale Dokument
     
     filelist = os.listdir(path0)
     for files in filelist:
@@ -12,20 +12,20 @@ def IsFile(path0):
             return newpath
     
     else:
-        IsFile(path0+'/'+files)
+        IsFile(path0+'/'+files)#Rekursion
 
 
 
-def Convert(path):
+def Convert(path):#Funktion von Umwandlung
 
      newpath = IsFile(path)
     
-    filelist = os.listdir(newpath)
+    filelist = os.listdir(newpath)#alle normale Dokument finden
     k = 0
 
     for files in filelist:
 
-        file_name = os.path.splitext(files)[0]
+        file_name = os.path.splitext(files)[0]#Name und Type trennen
         file_type = os.path.splitext(files)[1]
 
         if file_type ==( ".txt" or ".FPV"):
@@ -35,15 +35,15 @@ def Convert(path):
             DataList = []
             for line in filetest:
                 for value in line.split():
-                    DataList.append(value)
+                    DataList.append(value)#Alle Werte in List Speichern
 
-            NewArray = np.array(DataList)
+            NewArray = np.array(DataList)#Im Array umwandeln
             NewArray1 = NewArray.reshape(-1, 6)
 
             NewData = pd.DataFrame(NewArray1)
             NewData.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
-                               'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']
-            newname = str(k) + ".csv"
+                               'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']#VariabelsName
+            newname = str(k) + ".csv"#Name: Date_Rampe1_fpv.csv
             NewData.to_csv(newname, index=False)
 
             filetest.close()
