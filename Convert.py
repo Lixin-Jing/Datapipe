@@ -39,6 +39,12 @@ def Convert(path):#Funktion von Umwandlung
 
             NewArray = np.array(DataList)#Im Array umwandeln
             NewArray1 = NewArray.reshape(-1, 6)
+            #Graph Zeichnen
+            x = NewArray1[:,0]
+            y = NewArray1[:,1]
+            plt.plot(x,y,linewidth = 2.0 ,color = 'r')
+            plt.xlabel("Airway Flow[l/s]")
+            plt.ylabel("Real pressure[cmH20]")
 
             NewData = pd.DataFrame(NewArray1)
             NewData.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
