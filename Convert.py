@@ -1,7 +1,7 @@
 import os
 import numpy as np
 import pandas as pd
-
+import time
 
 def IsFile(path0):#Überprüfen, Mappe oder normale Dokument
     
@@ -43,7 +43,8 @@ def Convert(path):#Funktion von Umwandlung
             NewData = pd.DataFrame(NewArray1)
             NewData.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
                                'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']#VariabelsName
-            newname = str(k) + ".csv"#Name: Date_Rampe1_fpv.csv
+            date = time.strftime("%Y_%m_%d",time.locationtime())
+            newname = date+"_"+file_name+"_"+file_type + ".csv"#Name: Date_Rampe1_fpv.csv
             NewData.to_csv(newname, index=False)
 
             filetest.close()
@@ -68,7 +69,8 @@ def Convert(path):#Funktion von Umwandlung
                                'max. Vol. [V]',
                                'min. Vol. [V]', 'PaCO2 venous [mmHg]', 'PaO2 venous [mmHg]', 'I/E-Ratio [%]',
                                'MABP [mmHg]']
-            newname = str(k) + ".csv"
+            date = time.strftime("%Y_%m_%d",locationtime())
+            newname = date+"_"+file_name+"_"+file_type + ".csv"
             NewData.to_csv(newname, index=False)
 
             filetest.close()
