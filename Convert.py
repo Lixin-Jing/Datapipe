@@ -21,7 +21,7 @@ def Convert(path):#Funktion von Umwandlung
      newpath = IsFile(path)
     
     filelist = os.listdir(newpath)#alle normale Dokument finden
-    k = 0
+   
 
     for files in filelist:
 
@@ -78,7 +78,7 @@ def Convert(path):#Funktion von Umwandlung
         else:
             print("No more Files!")
 
-        k = k + 1
+       
 
 
 
