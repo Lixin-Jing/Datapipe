@@ -38,16 +38,13 @@ def Convert(path):  # Funktion von Umwandlung
         NewData = pd.DataFrame(NewArray1)
         NewData.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
                        'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']  # VariabelsName
-        date = time.strftime("%Y_%m_%d", time.locationtime())
+        date = time.strftime("%Y_%m_%d", time.localtime())
         newname = date + "_" + file_name + "_" + file_type + ".csv"  # Name: Date_Rampe1_fpv.csv
         NewData.to_csv(newname, index=False)
 
         files.close()
 
     elif file_type == (".dta" or ".DTA"):
-
-
-
 
          DataList = []
          for line in files:
