@@ -10,7 +10,8 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
     for root, dirs, files in os.walk(path0, topdown=False):
         for name in files:
             newpath = os.path.join(root, name)
-            Convert(newpath)
+            print(newpath)
+            #Convert(newpath)
 
 
 def Convert(path):  # Funktion von Umwandlung
