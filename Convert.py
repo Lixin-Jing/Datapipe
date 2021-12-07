@@ -58,6 +58,7 @@ def Convert(path):  # Funktion von Umwandlung
 
          NewArray = np.array(DataList)
          NewArray1 = NewArray.reshape(-1, 20)
+         # Wert bearbeiten
          NewArray1[:,0] = NewArray1[:,0]*20
          NewArray1[:,4] = NewArray1[:,4]*100
          NewArray1[:,5] = NewArray1[:,5]/5
