@@ -37,7 +37,8 @@ def Convert(path):  # Funktion von Umwandlung
         plt.ylabel("Real pressure[cmH20]")
 
         NewData1 = pd.DataFrame(NewArray1)
-        NewData2 = NewData1.replace(np.nan,'',regex=True)
+       
+        NewData2 = NewData1.replace(np.nan,'',regex=True) #Ersetzen NaN mit ''
         NewData2.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
                        'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']  # VariabelsName
         date = time.strftime("%Y_%m_%d", time.locationtime())
