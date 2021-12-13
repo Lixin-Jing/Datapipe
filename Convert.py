@@ -62,7 +62,8 @@ def Convert(path):  # Funktion von Umwandlung
          NewArray1 = NewArray.reshape(-1, 20)
          NewData1 = pd.DataFrame(NewArray1)
          NewData2 = NewData1.replace(np.nan,'',regex=True)
-
+ 
+        #Skalierung
          """
          NewArray1[:,0] = NewArray1[:,0]*20
          NewArray1[:,4] = NewArray1[:,4]*100
@@ -70,14 +71,12 @@ def Convert(path):  # Funktion von Umwandlung
          NewArray1[:,9] = NewArray1[:,9]/10
          NewArray1[:,10] = NewArray1[:,10]/10
          """
-
+        #VariablesName Hinzufuegen
          files = open('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat')
          data = files.readlines()[25:45]
-         for Columnus in data:
-             Columnus.replace(" ","")
          NewData2.columns = data
 
-
+        #Umbenennen
          str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)
          date = str[0:10]
          newname = date + "_" + file_name + "_" + file_type + ".csv"
