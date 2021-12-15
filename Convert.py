@@ -101,4 +101,4 @@ def Convert(path):  # Funktion von Umwandlung
         print("No more Files!")
 
 
-AutomatischConvert('/Users/jinglixin/Desktop/Datapipe/data/Rotterdam1998/fpv')
+AutomatischConvert('/Users/jinglixin/Desktop/Datapipe/data')
