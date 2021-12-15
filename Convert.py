@@ -44,10 +44,19 @@ def Convert(path):  # Funktion von Umwandlung
 
         NewData1 = pd.DataFrame(NewArray1)
         NewData2 = NewData1.replace(np.nan,'',regex=True)
-        NewData2.columns = ['Airway flow[l/s]', 'Real pressure[cmH2O]', 'CO2-conc.[Volt]',
-                       'ext.flow[l/st]', 'rel.Lungvol.[Volt]', 'Triggersignal(Insp./Exsp.)']  # VariabelsName
-        date = time.strftime("%Y_%m_%d", time.localtime())
-        newname = date + "_" + file_name + "_" + file_type + ".csv"  # Name: Date_Rampe1_fpv.csv
+        files = open('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat')
+
+        data = files.readlines()[55:61]
+        for i in range(len(data)):
+            data[i] = data[i][7:]
+        NewData2.columns = data    # VariabelsName
+
+        str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)
+        date = str[0:10]
+        Year = date[6:10]
+        Month = date[3:5]
+        Day = date[0:2]
+        newname = Year + Month + Day + "_" + file_name + "_" + file_type + ".csv"
         NewData2.to_csv(newname, index=False)
 
         files.close()
@@ -62,8 +71,7 @@ def Convert(path):  # Funktion von Umwandlung
          NewArray1 = NewArray.reshape(-1, 20)
          NewData1 = pd.DataFrame(NewArray1)
          NewData2 = NewData1.replace(np.nan,'',regex=True)
- 
-        #Skalierung
+
          """
          NewArray1[:,0] = NewArray1[:,0]*20
          NewArray1[:,4] = NewArray1[:,4]*100
@@ -71,15 +79,20 @@ def Convert(path):  # Funktion von Umwandlung
          NewArray1[:,9] = NewArray1[:,9]/10
          NewArray1[:,10] = NewArray1[:,10]/10
          """
-        #VariablesName Hinzufuegen
+
          files = open('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat')
          data = files.readlines()[25:45]
+         for Columnus in data:
+             Columnus.replace(" ","")
          NewData2.columns = data
 
-        #Umbenennen
+
          str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)
          date = str[0:10]
-         newname = date + "_" + file_name + "_" + file_type + ".csv"
+         Year = date[6:10]
+         Month = date[3:5]
+         Day = date[0:2]
+         newname = Year+Month+Day + "_" + file_name + "_" + file_type + ".csv"
          NewData2.to_csv(newname, index=False)
 
          files.close()
@@ -88,4 +101,4 @@ def Convert(path):  # Funktion von Umwandlung
         print("No more Files!")
 
 
-
+AutomatischConvert('/Users/jinglixin/Desktop/Datapipe/data/Rotterdam1998/fpv')
