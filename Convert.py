@@ -65,20 +65,24 @@ def Convert(path):  # Funktion von Umwandlung
          DataList = []
          for line in files:
             for value in line.split():
-                DataList.append(value)
+                #Datentype Umwandeln
+                try:
+                    DataList.append(float(value))
+                except:
+                    DataList.append(value)
 
          NewArray = np.array(DataList)
          NewArray1 = NewArray.reshape(-1, 20)
          NewData1 = pd.DataFrame(NewArray1)
          NewData2 = NewData1.replace(np.nan,'',regex=True)
 
-         """
+         
          NewArray1[:,0] = NewArray1[:,0]*20
          NewArray1[:,4] = NewArray1[:,4]*100
          NewArray1[:,5] = NewArray1[:,5]/5
          NewArray1[:,9] = NewArray1[:,9]/10
          NewArray1[:,10] = NewArray1[:,10]/10
-         """
+         
 
          files = open('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat')
          data = files.readlines()[25:45]
