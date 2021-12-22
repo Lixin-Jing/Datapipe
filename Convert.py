@@ -24,7 +24,7 @@ def Convert(path):  # Funktion von Umwandlung
     file_name = os.path.splitext(base)[0]
     file_type = os.path.splitext(base)[1]
 
-    if file_type == (".txt" or ".FPV"):
+    if file_type == '.txt' or '.FPV'or'.fpv:
 
         DataList = []
         for line in files:
@@ -61,7 +61,7 @@ def Convert(path):  # Funktion von Umwandlung
 
         files.close()
 
-    elif file_type == (".dta" or ".DTA"):
+    elif file_type == '.dta' or '.DTA':
          DataList = []
          for line in files:
             for value in line.split():
