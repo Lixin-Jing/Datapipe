@@ -3,8 +3,6 @@ import numpy as np
 import pandas as pd
 import  matplotlib.pyplot as plt
 import linecache
-from keras import Sequential
-from keras.layers import Conv2D, MaxPooling2D, Dropout, Flatten, Dense
 
 
 
