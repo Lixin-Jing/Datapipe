@@ -27,13 +27,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                     NewArray = np.array(DataList)  # Im Array umwandeln
 
                     NewArray1 = NewArray.reshape(-1, 6)
-                    # Graph Zeichnen
-                    x = NewArray1[:, 0]
-                    y = NewArray1[:, 1]
-                    plt.plot(y, linewidth=2.0, color='r')
-                    plt.plot(x, linewidth=2.0, color='b')
-                    plt.xlabel("Samples")
-                    # plt.ylabel("Real pressure[cmH20]")
+                    
 
                     NewData1 = pd.DataFrame(NewArray1)
                     NewData2 = NewData1.replace(np.nan, '', regex=True)
@@ -122,14 +116,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                         NewArray = np.array(DataList)  # Im Array umwandeln
 
                         NewArray1 = NewArray.reshape(-1, 6)
-                        # Graph Zeichnen
-                        x = NewArray1[:, 0]
-                        y = NewArray1[:, 1]
-                        plt.plot(y, linewidth=2.0, color='r')
-                        plt.plot(x, linewidth=2.0, color='b')
-                        plt.xlabel("Samples")
-                        # plt.ylabel("Real pressure[cmH20]")
-
+                        
                         NewData1 = pd.DataFrame(NewArray1)
                         NewData2 = NewData1.replace(np.nan, '', regex=True)
 
