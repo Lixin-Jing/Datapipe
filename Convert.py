@@ -22,7 +22,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                     DataList = []
                     for line in files:
                         for value in line.split():
-                            DataList.append(value)  # Alle Werte in List Speichern
+                            DataList.append(float(value))  # Alle Werte in List Speichern
 
                     NewArray = np.array(DataList)  # Im Array umwandeln
 
@@ -58,7 +58,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                     DataList = []
                     for line in files:
                         for value in line.split():
-                            DataList.append(value)
+                            DataList.append(float(value))
 
                     NewArray = np.array(DataList)
                     NewArray1 = NewArray.reshape(-1, 20)
@@ -111,7 +111,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                         DataList = []
                         for line in files:
                             for value in line.split():
-                                DataList.append(value)  # Alle Werte in List Speichern
+                                DataList.append(float(value))  # Alle Werte in List Speichern
 
                         NewArray = np.array(DataList)  # Im Array umwandeln
 
@@ -147,7 +147,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                         DataList = []
                         for line in files:
                             for value in line.split():
-                                DataList.append(value)
+                                DataList.append(float(value))
 
                         NewArray = np.array(DataList)
                         NewArray1 = NewArray.reshape(-1, 20)
