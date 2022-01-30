@@ -12,13 +12,13 @@ import matplotlib.pyplot as plt
 
 
 def AutomatischPlot(path0):#Einlesen die CSV-Daten
-   for files in os.listdir(path0):
+   for files in os.listdir(path0):#Für alle CSV Dokument in gegeben Mappe
        newpath = os.path.join(path0, files)
-       basename =os.path.basename(newpath)
-       os.mkdir(os.path.join("/Users/jinglixin/Desktop/Datapipe/data/Graph",basename))
+       basename =os.path.basename(newpath)#Einlesen das Name von CSV Dokument
+       os.mkdir(os.path.join("/Users/jinglixin/Desktop/Datapipe/data/Graph",basename))#neue Mappe mit Name von CSV erstellen
        os.chdir(os.path.join("/Users/jinglixin/Desktop/Datapipe/data/Graph",basename))
-       CsvData = pd.read_csv(newpath)
-       for Colunms in CsvData.columns:
+       CsvData = pd.read_csv(newpath)#Einlesen von CSV
+       for Colunms in CsvData.columns:#Zeichnen jede Variable
 
            x = CsvData[Colunms]  # Einlesen der VariabelsName
            plt.xlabel("Samples")
