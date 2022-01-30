@@ -1,14 +1,8 @@
 import os
 import string
-
 import numpy as np
 import pandas as pd
-
 import matplotlib.pyplot as plt
-
-
-
-
 
 
 def AutomatischPlot(path0):#Einlesen die CSV-Daten
@@ -27,7 +21,7 @@ def AutomatischPlot(path0):#Einlesen die CSV-Daten
            plt.savefig(Colunms+".jpg")
            plt.close()
 
-
+#Beispiel
 AutomatischPlot("/Users/jinglixin/Desktop/Datapipe/data/CSV")
 
 
