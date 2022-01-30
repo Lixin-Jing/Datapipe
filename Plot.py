@@ -12,16 +12,24 @@ import tensorflow
 
 
 def AutomatischPlot(path0):#Einlesen die CSV-Daten
-    for root,dirs,files in os.walk(path0):
-        for name in files:
-            newpath = os.path.join(root,name)
-            CsvData = pd.read_csv(newpath)
-            for Colunms in CsvData.columns:
-                x = CsvData[Colunms]#Einlesen der VariabelsName
-                plt.xlabel("Samples")
-                plt.title(Colunms)
-                plt.plot(x, linewidth =2.0, color = 'b')
-                plt.show()
+   for files in os.listdir(path0):
+       newpath = os.path.join(path0, files)
+       basename =os.path.basename(newpath)
+       os.mkdir(os.path.join("/Users/jinglixin/Desktop/Datapipe/data/Graph",basename))
+       os.chdir(os.path.join("/Users/jinglixin/Desktop/Datapipe/data/Graph",basename))
+       CsvData = pd.read_csv(newpath)
+       for Colunms in CsvData.columns:
+
+           x = CsvData[Colunms]  # Einlesen der VariabelsName
+           plt.xlabel("Samples")
+           plt.title(Colunms)
+           plt.plot(x, linewidth=2.0, color='b')
+           plt.savefig(Colunms+".jpg")
+           plt.close()
+
+
+AutomatischPlot("/Users/jinglixin/Desktop/Datapipe/data/CSV")
+
 
 
 
