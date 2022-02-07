@@ -71,18 +71,22 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                     NewArray1[:, 9] = NewArray1[:, 9] / 10
                     NewArray1[:, 10] = NewArray1[:, 10] / 10
 
-                    files1 = '/Users/jinglixin/Desktop/Datapipe/data/variableNamesDescriptions.xlsx'
-                    Data = pd.read_excel(files1, sheet_name='VariableNames')
-                    Data2 = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 50)
-                    NewData = pd.DataFrame(Data)
-                    NameList = []
+                     files1 = '/Users/jinglixin/Desktop/Datapipe/data/variableNamesDescriptions.xlsx'
+                        Possiablename = linecache.getline("/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat", 50)
+                        Data = pd.read_excel(files1, sheet_name='VariableNames')
+                        Dict = []
+                        TrueName = []
+                        for i in range(1, 9):
+                            Dict.append(Data[[Data.columns[0], Data.columns[i]]].set_index(Data.columns[i]).to_dict()[
+                                            Data.columns[0]])
 
-                    for words in Data2.split():
-                        a = np.where(NewData == words)
-                        b = int(a[0])
-                        NameList.append(NewData.iat[b, 0] + " " + NewData.iat[b, 2])
+                        for name in Possiablename.split():
+                            for k in range(0, 8):
+                                for key in Dict[k].keys():
+                                    if name == key:
+                                        TrueName.append(Dict[k][key])
 
-                    NewData2.columns = NameList  # VariabelsName
+                        NewData1.columns = TrueName  # VariabelsName 
 
                     str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)
                     date = str[0:10]
