@@ -17,7 +17,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                 file_name = os.path.splitext(base)[0]
                 file_type = os.path.splitext(base)[1]
 
-                if file_type == '.txt' or '.FPV' or 'fpv':
+                if file_type == '.txt' or file_type=='.FPV' or file_type=='.fpv':#FPV
 
                     DataList = []
                     for line in files:
@@ -26,7 +26,7 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
 
                     NewArray = np.array(DataList)  # Im Array umwandeln
 
-                    NewArray1 = NewArray.reshape(-1, 6)
+                    NewArray1 = NewArray.reshape(-1, 6)#Anpassen das Matrix
                     
 
                     NewData1 = pd.DataFrame(NewArray1)
@@ -40,21 +40,21 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                     VariableName.append(Data.iloc[9, 0] + " mmHg")
                     VariableName.append(Data.iloc[21, 0] + " mL")
                     VariableName.append(Data.iloc[6, 0])
-                    NewData2.columns = VariableName  # VariabelsName
+                    NewData2.columns = VariableName  # VariabelsName Hinzufuegen
 
-                    str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)
+                    str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)#Einlesen des Datum
                     date = str[0:10]
                     Year = date[6:10]
                     Month = date[3:5]
                     Day = date[0:2]
-                    newname = Year + Month + Day + "_" + file_name + "_" + file_type + ".csv"
-                    NewData2.to_csv(newname, index=False)
+                    newname = Year + Month + Day + "_" + file_name + "_" + file_type + ".csv"#Umbennen mit neue Name
+                    NewData2.to_csv(newname, index=False)#Als CSV speichern
 
 
 
                     files.close()
-
-                elif file_type == '.dta' or '.DTA':
+                
+                elif file_type == '.dta' or file_type=='.DTA':
                     DataList = []
                     for line in files:
                         for value in line.split():
@@ -64,29 +64,28 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                     NewArray1 = NewArray.reshape(-1, 20)
                     NewData1 = pd.DataFrame(NewArray1)
                     NewData2 = NewData1.replace(np.nan, '', regex=True)
-
+                    #Skalierung
                     NewArray1[:, 0] = NewArray1[:, 0] * 20
                     NewArray1[:, 4] = NewArray1[:, 4] * 100
                     NewArray1[:, 5] = NewArray1[:, 5] / 5
                     NewArray1[:, 9] = NewArray1[:, 9] / 10
                     NewArray1[:, 10] = NewArray1[:, 10] / 10
+                    
+                    files1 = '/Users/jinglixin/Desktop/Datapipe/data/variableNamesDescriptions.xlsx'
+                    Possiablename = linecache.getline("/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat", 50)
+                    Data = pd.read_excel(files1, sheet_name='VariableNames')
+                    Dict = []#List des Dictionary 
+                    TrueName = []# List des True Name 
+                    for i in range(1, 9):#Neue Dictionary erstellen,Possiable Name als key, True Name als value
+                        Dict.append(Data[[Data.columns[0], Data.columns[i]]].set_index(Data.columns[i]).to_dict()[Data.columns[0]])
 
-                     files1 = '/Users/jinglixin/Desktop/Datapipe/data/variableNamesDescriptions.xlsx'
-                        Possiablename = linecache.getline("/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat", 50)
-                        Data = pd.read_excel(files1, sheet_name='VariableNames')
-                        Dict = []
-                        TrueName = []
-                        for i in range(1, 9):
-                            Dict.append(Data[[Data.columns[0], Data.columns[i]]].set_index(Data.columns[i]).to_dict()[
-                                            Data.columns[0]])
+                    for name in Possiablename.split():# Das Possiable name in alle Dictionary suchen 
+                        for k in range(0, 8):
+                            for key in Dict[k].keys():
+                                if name == key:# Falls gefunden, dann hinzufuegen
+                                    TrueName.append(Dict[k][key])
 
-                        for name in Possiablename.split():
-                            for k in range(0, 8):
-                                for key in Dict[k].keys():
-                                    if name == key:
-                                        TrueName.append(Dict[k][key])
-
-                        NewData1.columns = TrueName  # VariabelsName 
+                    NewData1.columns = TrueName  # VariabelsName Hinzufuegen
 
                     str = linecache.getline('/Users/jinglixin/Desktop/Datapipe/data/Luepschen2005/Rampe1.dat', 22)
                     date = str[0:10]
@@ -133,9 +132,9 @@ def AutomatischConvert(path0):  # Überprüfen, Mappe oder normale Dokument und 
                         VariableName.append(Data.iloc[6, 0])
                         NewData1.columns = VariableName  # VariabelsName
 
-                        #Umbenennen mit Time
-                        KomPath = os.path.join(newpath, 'kom_' + file_name + file_type)
-                        KomDate = linecache.getline(KomPath, 7)
+                        
+                        KomPath = os.path.join(newpath, 'kom_' + file_name + file_type)#Kommentar Finden
+                        KomDate = linecache.getline(KomPath, 7)#Einlesen des Datum
 
                         Min = KomDate[-3:-1]
                         Hour = KomDate[-6:-4]
